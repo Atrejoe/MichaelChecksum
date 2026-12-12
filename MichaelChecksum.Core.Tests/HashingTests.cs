@@ -34,6 +34,7 @@ namespace MichaelChecksum.Core.Tests
         /// Tests <see cref="Hashing.GetHashAsync(Uri, uint)"/> by passing in a large download file
         /// </summary>
         [Fact(Timeout = 10000)]
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "xUnit1069:Test with Timeout should reference TestContext.Current.CancellationToken", Justification = "Hashing.GetHashAsync exposes no CancellationToken overload; the Timeout remains as a hard guard against a stalled download.")]
         public async Task GetHashTooLargeTestAsync()
         {
             //arrange
