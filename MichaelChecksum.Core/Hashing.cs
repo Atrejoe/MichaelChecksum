@@ -4,6 +4,7 @@ using System.Net;
 using System.Net.Http;
 using System.Security.Cryptography;
 using System.Text;
+using System.Threading;
 using System.Threading.Tasks;
 
 namespace MichaelChecksum.Core
@@ -113,17 +114,18 @@ namespace MichaelChecksum.Core
 		private static readonly HttpClient client = new HttpClient();
 
 		/// <summary>
-		/// <see cref="SHA1"/> overload for <see cref="GetHashAsync(Uri, HashAlgorithm, uint)"/>.
+		/// <see cref="SHA1"/> overload for <see cref="GetHashAsync(Uri, HashAlgorithm, uint, CancellationToken)"/>.
 		/// </summary>
 		/// <param name="address"></param>
 		/// <param name="maxLength"></param>
+		/// <param name="cancellationToken"></param>
 		/// <returns></returns>
 		/// <exception cref="FileTooLargeException">When <paramref name="address"/> refers to a file exceeding <paramref name="maxLength"/>.</exception>
 		/// <exception cref="FileReadException">Obtaining the failed due to an underlying issue such as network connectivity, DNS failure, server certificate validation or timeout.</exception>
-		public static async Task<string> GetHashAsync(Uri address, uint maxLength = 0)
+		public static async Task<string> GetHashAsync(Uri address, uint maxLength = 0, CancellationToken cancellationToken = default)
 		{
 			using var sha1 = SHA1.Create();
-			return await GetHashAsync(address, sha1, maxLength).ConfigureAwait(false);
+			return await GetHashAsync(address, sha1, maxLength, cancellationToken).ConfigureAwait(false);
 		}
 
 		/// <summary>
@@ -132,11 +134,12 @@ namespace MichaelChecksum.Core
 		/// <param name="address"></param>
 		/// <param name="algorithm"></param>
 		/// <param name="maxLength"></param>
+		/// <param name="cancellationToken"></param>
 		/// <returns></returns>
 		/// <exception cref="FileTooLargeException">When <paramref name="address"/> refers to a file exceeding <paramref name="maxLength"/>.</exception>
 		/// <exception cref="FileReadException">Obtaining the failed due to an underlying issue such as network connectivity, DNS failure, server certificate validation or timeout.</exception>
 		/// <exception cref="FileNotFoundException">The file was reported not to exist.</exception>
-		public static async Task<string> GetHashAsync(Uri address, HashAlgorithm algorithm, uint maxLength = 0)
+		public static async Task<string> GetHashAsync(Uri address, HashAlgorithm algorithm, uint maxLength = 0, CancellationToken cancellationToken = default)
 		{
 			if (algorithm == null)
 				throw new ArgumentNullException(nameof(algorithm));
@@ -145,10 +148,10 @@ namespace MichaelChecksum.Core
 
 			try
 			{
-				using HttpResponseMessage response = await client.GetAsync(address, HttpCompletionOption.ResponseHeadersRead).ConfigureAwait(false);
+				using HttpResponseMessage response = await client.GetAsync(address, HttpCompletionOption.ResponseHeadersRead, cancellationToken).ConfigureAwait(false);
 				CheckResponse(response, maxLength);
 
-				using Stream stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
+				using Stream stream = await response.Content.ReadAsStreamAsync();
 				CheckResponse(response, maxLength);
 				hash = algorithm.ComputeHash(stream);
 			}
