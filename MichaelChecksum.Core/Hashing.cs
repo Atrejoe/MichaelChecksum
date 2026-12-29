@@ -151,7 +151,12 @@ namespace MichaelChecksum.Core
 				using HttpResponseMessage response = await client.GetAsync(address, HttpCompletionOption.ResponseHeadersRead, cancellationToken).ConfigureAwait(false);
 				CheckResponse(response, maxLength);
 
-				using Stream stream = await response.Content.ReadAsStreamAsync();
+				// HttpContent.ReadAsStreamAsync has no CancellationToken overload on
+				// netstandard2.1 (added in .NET 5), so honour cancellation explicitly
+				// here. NOSONAR: the token cannot be forwarded to this call on this
+				// target framework.
+				cancellationToken.ThrowIfCancellationRequested();
+				using Stream stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false); // NOSONAR
 				CheckResponse(response, maxLength);
 				hash = algorithm.ComputeHash(stream);
 			}
