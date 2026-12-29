@@ -1,0 +1,15 @@
+{
+  "$schema": "https://raw.githubusercontent.com/googleapis/release-please/main/schemas/config.json",
+  "packages": {
+    ".": {
+      "release-type": "simple",
+      "component": "michaelchecksum",
+      "include-component-in-tag": false,
+      "extra-files": [
+        { "type": "generic", "path": "MichaelChecksum.Core/MichaelChecksum.Core.csproj" },
+        { "type": "generic", "path": "MichaelChecksum.Console/MichaelChecksum.Console.csproj" },
+        { "type": "generic", "path": "k8s/kubernetes-deployment.yaml" }
+      ]
+    }
+  }
+}

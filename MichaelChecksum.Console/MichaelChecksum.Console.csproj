@@ -12,7 +12,7 @@
 		<GeneratePackageOnBuild>true</GeneratePackageOnBuild>
 		<PackAsTool>true</PackAsTool>
 		<ToolCommandName>michaelchecksum</ToolCommandName>
-		<Version>0.0.0.8</Version>
+		<Version>0.1.0</Version> <!-- x-release-please-version -->
 		<Company></Company>
 		<Authors>Robert Sirre</Authors>
 		<Product>MichaelChecksum</Product>
