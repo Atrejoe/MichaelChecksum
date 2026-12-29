@@ -1,0 +1,26 @@
+name: Release Please
+
+# Automated semantic versioning. On every push to master, Release Please
+# maintains a release pull request whose version is derived from the
+# Conventional Commit messages since the last release. Merging that PR tags
+# the release (vX.Y.Z), updates the changelog, and (via extra-files) bumps the
+# project versions and the Kubernetes image tag.
+
+on:
+  push:
+    branches:
+      - master
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  release-please:
+    name: Release Please
+    runs-on: ubuntu-latest
+    steps:
+      - uses: googleapis/release-please-action@5c625bfb5d1ff62eadeeb3772007f7f66fdcf071 # v4
+        with:
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json
