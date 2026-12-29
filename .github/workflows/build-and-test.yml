@@ -37,7 +37,7 @@ jobs:
       run: dotnet build MichaelChecksum.sln --configuration Release --no-restore
 
     - name: Test
-      run: dotnet test MichaelChecksum.sln --no-restore --verbosity normal --logger "trx;LogFileName=test-results.trx"
+      run: dotnet exec MichaelChecksum.Core.Tests/bin/Release/net11.0/MichaelChecksum.Core.Tests.dll -result-trx test-results.trx
 
     - name: 'Upload Artifact'
       uses: actions/upload-artifact@v7
