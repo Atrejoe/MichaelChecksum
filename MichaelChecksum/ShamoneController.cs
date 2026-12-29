@@ -9,6 +9,7 @@ using System.IO;
 using System.Linq;
 using System.Security.Cryptography;
 using System.Text;
+using System.Threading;
 using System.Threading.Tasks;
 
 namespace MichaelChecksum
@@ -51,7 +52,7 @@ namespace MichaelChecksum
 		/// <remarks>
 		/// The hash may be cached.
 		/// </remarks>
-		/// <seealso cref="Hashing.GetHashAsync(Uri, uint)"/>
+		/// <seealso cref="Hashing.GetHashAsync(Uri, uint, CancellationToken)"/>
 		/// <response code="200">Returns the badge as an SVG image.</response>
 		/// <response code="400">Argument <paramref name="url"/> invalid, response is WIP.</response>
 		/// <response code="413">Argument <paramref name="url"/> refers to a file that is too large. File size has been limited to 100MB. This may change.</response>
