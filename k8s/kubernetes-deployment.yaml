@@ -17,7 +17,7 @@ spec:
     spec:
       containers:
       - name: web
-        image: atreyu/michaelchecksum:0.1.0 # x-release-please-version
+        image: atreyu/michaelchecksum:0.2.0 # x-release-please-version
         imagePullPolicy: Always
         ports:
         - containerPort: 5000
