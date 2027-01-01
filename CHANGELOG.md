@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.1](https://github.com/Atrejoe/MichaelChecksum/compare/v0.2.0...v0.2.1) (2027-01-01)
+
+
+### Bug Fixes
+
+* publish versioned Docker image when a release is cut ([#55](https://github.com/Atrejoe/MichaelChecksum/issues/55)) ([386b888](https://github.com/Atrejoe/MichaelChecksum/commit/386b888c6c84b35de81943cf7fbe7f3c66cfeb38))
+
 ## [0.2.0](https://github.com/Atrejoe/MichaelChecksum/compare/v0.1.0...v0.2.0) (2026-12-30)
 
 
